@@ -181,28 +181,50 @@ def main():
                 fieldnames.append(col)
 
     matched = 0
+    unique_rows = {} # Key: (Topic, NormTitle)
+
     for row in rows:
-        q = row["Question"]
-        match = find_lc_match(q, lc_items)
+        topic = row["TopicFolder"]
+        q_raw = row["Question"]
+        q_norm = normalize_title(q_raw)
+        key = (topic, q_norm)
         
-        if match:
-            row["LeetCodeUrl"] = f"https://leetcode.com/problems/{match['slug']}/"
-            matched += 1
-            if not row.get("Difficulty") or row["Difficulty"] in ["Unknown", "Medium", ""]:
-                row["Difficulty"] = match["difficulty"]
+        if key not in unique_rows:
+            # First time seeing this question in this topic
+            match = find_lc_match(q_raw, lc_items)
+            if match:
+                row["LeetCodeUrl"] = f"https://leetcode.com/problems/{match['slug']}/"
+                matched += 1
+                if not row.get("Difficulty") or row["Difficulty"] in ["Unknown", "Medium", ""]:
+                    row["Difficulty"] = match["difficulty"]
+            else:
+                row["LeetCodeUrl"] = build_direct_url(q_raw)
+                if not row.get("Difficulty") or row["Difficulty"] == "Unknown":
+                    row["Difficulty"] = "Medium"
+            
+            row["LeetCodeSearchUrl"] = build_search_url(q_raw)
+            # Initialize company set
+            row["CompanyFolder"] = set([row["CompanyFolder"]])
+            unique_rows[key] = row
         else:
-            row["LeetCodeUrl"] = build_direct_url(q)
-            # Basic difficulty guess if still empty
-            if not row.get("Difficulty") or row["Difficulty"] == "Unknown":
-                row["Difficulty"] = "Medium"
-        
-        row["LeetCodeSearchUrl"] = build_search_url(q)
+            # Duplicate found: merge company
+            unique_rows[key]["CompanyFolder"].add(row["CompanyFolder"])
+            # Sync status
+            if row["Status"] == "DONE":
+                unique_rows[key]["Status"] = "DONE"
+
+    # Convert sets back to strings for CSV writing
+    final_rows = []
+    for row in unique_rows.values():
+        row["CompanyFolder"] = ", ".join(sorted(list(row["CompanyFolder"])))
+        final_rows.append(row)
 
     # Write CSV
     with open(CSV_PATH, "w", encoding="utf-8", newline="") as f:
+        # Update fieldnames if needed (though they should be standard)
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
-        writer.writerows(rows)
+        writer.writerows(final_rows)
 
     # Generate Markdown
     md_lines = [
@@ -222,16 +244,12 @@ def main():
         "DynamicProgramming", "Design", "Intervals", "MatrixGrid"
     ]
 
-    # Get all unique topics from data
-    all_topics = sorted(list(set(r["TopicFolder"] for r in rows)))
-    # Filter out empty or Unspecified
+    all_topics = sorted(list(set(r["TopicFolder"] for r in final_rows)))
     all_topics = [t for t in all_topics if t and t != "Unspecified"]
     
-    # Final order: predefined ones first, then any remaining
     final_topic_order = [t for t in topic_order if t in all_topics]
     final_topic_order += [t for t in all_topics if t not in topic_order]
 
-    # Add index links
     index_links = []
     for topic in final_topic_order:
         slug = topic.lower().replace(" ", "-")
@@ -247,41 +265,17 @@ def main():
         md_lines.append("| Difficulty | Question | Companies | Links | Status |")
         md_lines.append("|---|---|---|---|---|")
         
-        topic_rows = [r for r in rows if r["TopicFolder"] == topic]
+        topic_rows = [r for r in final_rows if r["TopicFolder"] == topic]
+        topic_rows.sort(key=lambda r: (diff_order.get(r["Difficulty"], 99), r["Question"]))
         
-        # Consolidate duplicates: group by normalized question title
-        unique_questions = {}
         for r in topic_rows:
-            q_key = normalize_title(r["Question"])
-            if q_key not in unique_questions:
-                unique_questions[q_key] = {
-                    "Difficulty": r["Difficulty"],
-                    "Question": r["Question"],
-                    "Companies": set([r["CompanyFolder"]]),
-                    "LeetCodeUrl": r["LeetCodeUrl"],
-                    "LeetCodeSearchUrl": r["LeetCodeSearchUrl"],
-                    "FilePath": r["FilePath"],
-                    "Status": r["Status"],
-                    "TrackId": r["TrackId"] # Keep one ID for reference
-                }
-            else:
-                unique_questions[q_key]["Companies"].add(r["CompanyFolder"])
-                # If one entry is solved, mark as solved
-                if r["Status"] == "DONE":
-                    unique_questions[q_key]["Status"] = "DONE"
-
-        # Sort consolidated rows: Difficulty (E->M->H) -> Question
-        sorted_qs = sorted(unique_questions.values(), 
-                          key=lambda x: (diff_order.get(x["Difficulty"], 99), x["Question"]))
-        
-        for q in sorted_qs:
-            diff_cell = format_difficulty(q["Difficulty"])
-            # Format companies as small tags/text
-            sorted_companies = sorted(list(q["Companies"]))
-            comp_cell = ", ".join([f"`{c}`" for t, c in enumerate(sorted_companies)])
+            diff_cell = format_difficulty(r["Difficulty"])
+            # Companies are already joined in CSV logic
+            comp_list = r["CompanyFolder"].split(", ")
+            comp_cell = ", ".join([f"`{c}`" for c in comp_list])
             
-            links_cell = f"[Direct]({q['LeetCodeUrl']}) / [Search]({q['LeetCodeSearchUrl']}) / [File]({q['FilePath']})"
-            md_lines.append(f"| {diff_cell} | **{q['Question']}** | {comp_cell} | {links_cell} | {q['Status']} |")
+            links_cell = f"[Direct]({r['LeetCodeUrl']}) / [Search]({r['LeetCodeSearchUrl']}) / [File]({r['FilePath']})"
+            md_lines.append(f"| {diff_cell} | **{r['Question']}** | {comp_cell} | {links_cell} | {r['Status']} |")
         
         md_lines.append("")
 

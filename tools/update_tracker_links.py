@@ -43,11 +43,9 @@ SLUG_ALIASES = {
 
 def normalize_title(title):
     if not title: return ""
-    # Remove Q###_ or AP###_
     t = re.sub(r'^[A-Z]+\d+[\s_]+', '', title)
     t = t.lower()
     t = re.sub(r'[^a-z0-9]+', ' ', t)
-    # Handle common word variations
     t = t.replace("palindromic", "palindrome")
     t = t.replace("anagrams", "anagram")
     t = t.replace("swaps", "swap")
@@ -92,11 +90,7 @@ def fetch_leetcode_problems():
             norm = normalize_title(title)
             tokens = tokenize_title(title)
             items.append({
-                "title": title,
-                "slug": slug,
-                "difficulty": difficulty,
-                "norm": norm,
-                "tokens": tokens
+                "title": title, "slug": slug, "difficulty": difficulty, "norm": norm, "tokens": tokens
             })
         print(f"Fetched {len(items)} problems.")
         return items
@@ -106,38 +100,23 @@ def fetch_leetcode_problems():
 
 def find_lc_match(question_title, lc_items):
     if not question_title or not lc_items: return None
-    
     norm = normalize_title(question_title)
-    # Direct match
     for item in lc_items:
         if item["norm"] == norm: return item
-        
     trimmed = trim_suffix_tokens(norm)
     if trimmed and trimmed != norm:
         for item in lc_items:
             if item["norm"] == trimmed: return item
-            
-    # Fuzzy match
     tokens = tokenize_title(question_title)
     if not tokens: return None
-    
-    best = None
-    best_score = 0.0
+    best, best_score = None, 0.0
     for item in lc_items:
-        # Jaccard score
         score = get_jaccard(tokens, item["tokens"])
-        
-        # Boost if one is a subset of the other
         if tokens.issubset(item["tokens"]) or item["tokens"].issubset(tokens):
             score += 0.2
-            
         if score > best_score:
-            best_score = score
-            best = item
-            
-    if best_score >= 0.45:
-        return best
-    return None
+            best_score, best = score, item
+    return best if best_score >= 0.45 else None
 
 def build_search_url(title):
     clean = re.sub(r'[^a-zA-Z0-9 ]+', '', title)
@@ -147,8 +126,7 @@ def build_direct_url(title):
     norm = normalize_title(title)
     trimmed = trim_suffix_tokens(norm)
     slug = trimmed.replace(" ", "-")
-    if slug in SLUG_ALIASES:
-        slug = SLUG_ALIASES[slug]
+    if slug in SLUG_ALIASES: slug = SLUG_ALIASES[slug]
     return f"https://leetcode.com/problems/{slug}/"
 
 def format_difficulty(difficulty):
@@ -157,132 +135,71 @@ def format_difficulty(difficulty):
     return f'<span style="color:{color};font-weight:600">{difficulty}</span>'
 
 def main():
-    if not os.path.exists(CSV_PATH):
-        print(f"Error: {CSV_PATH} not found.")
-        return
-
+    if not os.path.exists(CSV_PATH): return
     lc_items = fetch_leetcode_problems()
-    
     rows = []
     with open(CSV_PATH, "r", encoding="utf-8") as f:
         reader = csv.DictReader(f)
         fieldnames = list(reader.fieldnames)
-        for row in reader:
-            rows.append(row)
+        for row in reader: rows.append(row)
 
-    # Ensure columns exist
     for col in ["Difficulty", "LeetCodeUrl", "LeetCodeSearchUrl"]:
         if col not in fieldnames:
-            # Insert after Question if possible
-            if "Question" in fieldnames:
-                idx = fieldnames.index("Question") + 1
-                fieldnames.insert(idx, col)
-            else:
-                fieldnames.append(col)
+            if "Question" in fieldnames: fieldnames.insert(fieldnames.index("Question") + 1, col)
+            else: fieldnames.append(col)
 
-    matched = 0
-    unique_rows = {} # Key: (Topic, NormTitle)
-
+    matched, unique_rows = 0, {}
     for row in rows:
-        topic = row["TopicFolder"]
-        q_raw = row["Question"]
-        q_norm = normalize_title(q_raw)
-        key = (topic, q_norm)
-        
+        topic, q_raw = row["TopicFolder"], row["Question"]
+        key = (topic, normalize_title(q_raw))
         if key not in unique_rows:
-            # First time seeing this question in this topic
             match = find_lc_match(q_raw, lc_items)
             if match:
-                row["LeetCodeUrl"] = f"https://leetcode.com/problems/{match['slug']}/"
-                matched += 1
+                row["LeetCodeUrl"], matched = f"https://leetcode.com/problems/{match['slug']}/", matched + 1
                 if not row.get("Difficulty") or row["Difficulty"] in ["Unknown", "Medium", ""]:
                     row["Difficulty"] = match["difficulty"]
             else:
                 row["LeetCodeUrl"] = build_direct_url(q_raw)
-                if not row.get("Difficulty") or row["Difficulty"] == "Unknown":
-                    row["Difficulty"] = "Medium"
-            
+                if not row.get("Difficulty") or row["Difficulty"] == "Unknown": row["Difficulty"] = "Medium"
             row["LeetCodeSearchUrl"] = build_search_url(q_raw)
-            # Initialize company set
             row["CompanyFolder"] = set([row["CompanyFolder"]])
             unique_rows[key] = row
         else:
-            # Duplicate found: merge company
             unique_rows[key]["CompanyFolder"].add(row["CompanyFolder"])
-            # Sync status
-            if row["Status"] == "DONE":
-                unique_rows[key]["Status"] = "DONE"
+            if row["Status"] == "DONE": unique_rows[key]["Status"] = "DONE"
 
-    # Convert sets back to strings for CSV writing
     final_rows = []
-    for row in unique_rows.values():
-        row["CompanyFolder"] = ", ".join(sorted(list(row["CompanyFolder"])))
-        final_rows.append(row)
+    for r in unique_rows.values():
+        r["CompanyFolder"] = ", ".join(sorted(list(r["CompanyFolder"])))
+        final_rows.append(r)
 
-    # Write CSV
+    topic_order = ["Arrays", "Strings", "MathBit", "SlidingWindow", "TwoPointers", "LinkedList", "StackQueue", "Trees", "HeapPriorityQueue", "BinarySearch", "Greedy", "Backtracking", "Graphs", "DynamicProgramming", "Design", "Intervals", "MatrixGrid"]
+    all_topics = sorted(list(set(r["TopicFolder"] for r in final_rows)))
+    final_topic_order = [t for t in topic_order if t in all_topics] + [t for t in all_topics if t not in topic_order and t != "Unspecified"]
+    diff_order = {"Easy": 1, "Medium": 2, "Hard": 3, "Unknown": 4}
+
+    final_rows.sort(key=lambda r: (final_topic_order.index(r["TopicFolder"]) if r["TopicFolder"] in final_topic_order else 99, diff_order.get(r["Difficulty"], 99), r["Question"]))
+
     with open(CSV_PATH, "w", encoding="utf-8", newline="") as f:
-        # Update fieldnames if needed (though they should be standard)
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(final_rows)
 
-    # Generate Markdown
-    md_lines = [
-        "# DSA Master Roadmap",
-        "",
-        "Progressive learning path: Solve **Easy** to build confidence, **Medium** for interview patterns, and **Hard** for FAANG mastery.",
-        "",
-        "## Topic Progression",
-        ""
-    ]
-
-    # Logical Learning Order
-    topic_order = [
-        "Arrays", "Strings", "MathBit", "SlidingWindow", "TwoPointers", 
-        "LinkedList", "StackQueue", "Trees", "HeapPriorityQueue", 
-        "BinarySearch", "Greedy", "Backtracking", "Graphs", 
-        "DynamicProgramming", "Design", "Intervals", "MatrixGrid"
-    ]
-
-    all_topics = sorted(list(set(r["TopicFolder"] for r in final_rows)))
-    all_topics = [t for t in all_topics if t and t != "Unspecified"]
-    
-    final_topic_order = [t for t in topic_order if t in all_topics]
-    final_topic_order += [t for t in all_topics if t not in topic_order]
-
-    index_links = []
-    for topic in final_topic_order:
-        slug = topic.lower().replace(" ", "-")
-        index_links.append(f"[{topic}](#{slug})")
-    md_lines.append(" > ".join(index_links))
+    md_lines = ["# DSA Master Roadmap", "", "Progressive learning path: Solve **Easy** to build confidence, **Medium** for interview patterns, and **Hard** for FAANG mastery.", "", "## Topic Progression", ""]
+    md_lines.append(" > ".join([f"[{t}](#{t.lower().replace(' ', '-')})" for t in final_topic_order]))
     md_lines.append("")
 
-    diff_order = {"Easy": 1, "Medium": 2, "Hard": 3, "Unknown": 4}
-
     for topic in final_topic_order:
-        md_lines.append(f"## {topic}")
-        md_lines.append("")
-        md_lines.append("| Difficulty | Question | Companies | Links | Status |")
-        md_lines.append("|---|---|---|---|---|")
-        
+        md_lines.extend([f"## {topic}", "", "| Difficulty | Question | Companies | Links | Status |", "|---|---|---|---|---|"])
         topic_rows = [r for r in final_rows if r["TopicFolder"] == topic]
-        topic_rows.sort(key=lambda r: (diff_order.get(r["Difficulty"], 99), r["Question"]))
-        
         for r in topic_rows:
             diff_cell = format_difficulty(r["Difficulty"])
-            # Companies are already joined in CSV logic
-            comp_list = r["CompanyFolder"].split(", ")
-            comp_cell = ", ".join([f"`{c}`" for c in comp_list])
-            
+            comp_cell = ", ".join([f"`{c}`" for c in r["CompanyFolder"].split(", ")])
             links_cell = f"[Direct]({r['LeetCodeUrl']}) / [Search]({r['LeetCodeSearchUrl']}) / [File]({r['FilePath']})"
             md_lines.append(f"| {diff_cell} | **{r['Question']}** | {comp_cell} | {links_cell} | {r['Status']} |")
-        
         md_lines.append("")
 
-    with open(MD_PATH, "w", encoding="utf-8") as f:
-        f.write("\n".join(md_lines))
+    with open(MD_PATH, "w", encoding="utf-8") as f: f.write("\n".join(md_lines))
+    print(f"Done! Matched {matched} problems.")
 
-    print(f"Done! Matched {matched} problems from LeetCode API.")
-
-if __name__ == "__main__":
-    main()
+if __name__ == "__main__": main()

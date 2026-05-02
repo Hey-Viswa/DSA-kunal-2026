@@ -206,29 +206,55 @@ def main():
 
     # Generate Markdown
     md_lines = [
-        "# TODO Tracker",
+        "# DSA Master Roadmap",
         "",
-        "Question links open LeetCode directly. **Search** links are fallbacks. File links open local Java code.",
+        "Progressive learning path: Solve **Easy** to build confidence, **Medium** for interview patterns, and **Hard** for FAANG mastery.",
+        "",
+        "## Topic Progression",
         ""
     ]
 
-    # Group by Company
-    companies = sorted(list(set(r["CompanyFolder"] for r in rows)))
+    # Logical Learning Order
+    topic_order = [
+        "Arrays", "Strings", "MathBit", "SlidingWindow", "TwoPointers", 
+        "LinkedList", "StackQueue", "Trees", "HeapPriorityQueue", 
+        "BinarySearch", "Greedy", "Backtracking", "Graphs", 
+        "DynamicProgramming", "Design", "Intervals", "MatrixGrid"
+    ]
+
+    # Get all unique topics from data
+    all_topics = sorted(list(set(r["TopicFolder"] for r in rows)))
+    # Filter out empty or Unspecified
+    all_topics = [t for t in all_topics if t and t != "Unspecified"]
+    
+    # Final order: predefined ones first, then any remaining
+    final_topic_order = [t for t in topic_order if t in all_topics]
+    final_topic_order += [t for t in all_topics if t not in topic_order]
+
+    # Add index links
+    index_links = []
+    for topic in final_topic_order:
+        slug = topic.lower().replace(" ", "-")
+        index_links.append(f"[{topic}](#{slug})")
+    md_lines.append(" > ".join(index_links))
+    md_lines.append("")
+
     diff_order = {"Easy": 1, "Medium": 2, "Hard": 3, "Unknown": 4}
 
-    for comp in companies:
-        md_lines.append(f"## {comp}")
+    for topic in final_topic_order:
+        md_lines.append(f"## {topic}")
         md_lines.append("")
-        md_lines.append("| TrackId | Topic | Difficulty | Question | Links | Status |")
+        md_lines.append("| TrackId | Difficulty | Question | Company | Links | Status |")
         md_lines.append("|---|---|---|---|---|---|")
         
-        comp_rows = [r for r in rows if r["CompanyFolder"] == comp]
-        comp_rows.sort(key=lambda r: (r["TopicFolder"], diff_order.get(r["Difficulty"], 99), r["TrackId"]))
+        topic_rows = [r for r in rows if r["TopicFolder"] == topic]
+        # Sort: Difficulty (E->M->H) -> TrackId (Q first, then AP)
+        topic_rows.sort(key=lambda r: (diff_order.get(r["Difficulty"], 99), r["TrackId"]))
         
-        for r in comp_rows:
+        for r in topic_rows:
             diff_cell = format_difficulty(r["Difficulty"])
             links_cell = f"[Direct]({r['LeetCodeUrl']}) / [Search]({r['LeetCodeSearchUrl']}) / [File]({r['FilePath']})"
-            md_lines.append(f"| {r['TrackId']} | {r['TopicFolder']} | {diff_cell} | **{r['Question']}** | {links_cell} | {r['Status']} |")
+            md_lines.append(f"| {r['TrackId']} | {diff_cell} | **{r['Question']}** | {r['CompanyFolder']} | {links_cell} | {r['Status']} |")
         
         md_lines.append("")
 

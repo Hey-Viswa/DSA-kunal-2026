@@ -1,17 +1,48 @@
-# DSA Sorting
+# DSA Java Series (2026 Restart)
 
-Small Java examples of basic sorting algorithms.
+This repository is reorganized by **company -> topic -> question** with sequence-based filenames.
 
-## Run
+## Project layout
 
-Compile and run the sorting demo:
-
+```text
+dsa/
+  Amazon/
+  Microsoft/
+  Google/
+  Atlassian/
+  GoldmanSachs/
+  Adobe/
+  Roadmap/        (136-151: logic refinement, graph/DP marathons, revision)
 ```
-javac src/Sorting/*.java
-java -cp src Sorting.SortingRunner
+
+Each problem file follows:
+
+```text
+Q###_<Problem_Name>.java
 ```
 
-## Notes
+Example:
 
-- `CyclicSort` expects values in the range `1..n` where `n` is the array length.
+```text
+dsa/Amazon/Arrays/Q001_Remove_Duplicates_Sorted_Array.java
+```
 
+## Totals
+
+- Total stubs: **151**
+- Amazon: 27
+- Microsoft: 16
+- Google: 21
+- Atlassian: 20
+- GoldmanSachs: 27
+- Adobe: 24
+- Roadmap (136-151): 16
+
+## Run entry file
+
+From project root:
+
+```bash
+javac .\dsa\Main.java
+java -cp . dsa.Main
+```

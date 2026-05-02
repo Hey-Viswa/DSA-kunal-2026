@@ -1,0 +1,7 @@
+{
+  "explorer.excludeGitIgnore": false,
+  "files.exclude": {
+    "**/dsa": false,
+    "dsa": false
+  }
+}

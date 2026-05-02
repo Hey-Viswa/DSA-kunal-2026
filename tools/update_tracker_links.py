@@ -244,17 +244,44 @@ def main():
     for topic in final_topic_order:
         md_lines.append(f"## {topic}")
         md_lines.append("")
-        md_lines.append("| TrackId | Difficulty | Question | Company | Links | Status |")
-        md_lines.append("|---|---|---|---|---|---|")
+        md_lines.append("| Difficulty | Question | Companies | Links | Status |")
+        md_lines.append("|---|---|---|---|---|")
         
         topic_rows = [r for r in rows if r["TopicFolder"] == topic]
-        # Sort: Difficulty (E->M->H) -> TrackId (Q first, then AP)
-        topic_rows.sort(key=lambda r: (diff_order.get(r["Difficulty"], 99), r["TrackId"]))
         
+        # Consolidate duplicates: group by normalized question title
+        unique_questions = {}
         for r in topic_rows:
-            diff_cell = format_difficulty(r["Difficulty"])
-            links_cell = f"[Direct]({r['LeetCodeUrl']}) / [Search]({r['LeetCodeSearchUrl']}) / [File]({r['FilePath']})"
-            md_lines.append(f"| {r['TrackId']} | {diff_cell} | **{r['Question']}** | {r['CompanyFolder']} | {links_cell} | {r['Status']} |")
+            q_key = normalize_title(r["Question"])
+            if q_key not in unique_questions:
+                unique_questions[q_key] = {
+                    "Difficulty": r["Difficulty"],
+                    "Question": r["Question"],
+                    "Companies": set([r["CompanyFolder"]]),
+                    "LeetCodeUrl": r["LeetCodeUrl"],
+                    "LeetCodeSearchUrl": r["LeetCodeSearchUrl"],
+                    "FilePath": r["FilePath"],
+                    "Status": r["Status"],
+                    "TrackId": r["TrackId"] # Keep one ID for reference
+                }
+            else:
+                unique_questions[q_key]["Companies"].add(r["CompanyFolder"])
+                # If one entry is solved, mark as solved
+                if r["Status"] == "DONE":
+                    unique_questions[q_key]["Status"] = "DONE"
+
+        # Sort consolidated rows: Difficulty (E->M->H) -> Question
+        sorted_qs = sorted(unique_questions.values(), 
+                          key=lambda x: (diff_order.get(x["Difficulty"], 99), x["Question"]))
+        
+        for q in sorted_qs:
+            diff_cell = format_difficulty(q["Difficulty"])
+            # Format companies as small tags/text
+            sorted_companies = sorted(list(q["Companies"]))
+            comp_cell = ", ".join([f"`{c}`" for t, c in enumerate(sorted_companies)])
+            
+            links_cell = f"[Direct]({q['LeetCodeUrl']}) / [Search]({q['LeetCodeSearchUrl']}) / [File]({q['FilePath']})"
+            md_lines.append(f"| {diff_cell} | **{q['Question']}** | {comp_cell} | {links_cell} | {q['Status']} |")
         
         md_lines.append("")
 

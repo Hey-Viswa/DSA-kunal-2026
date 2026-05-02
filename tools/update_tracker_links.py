@@ -167,6 +167,10 @@ def main():
         else:
             unique_rows[key]["CompanyFolder"].add(row["CompanyFolder"])
             if row["Status"] == "DONE": unique_rows[key]["Status"] = "DONE"
+            if row.get("Revision1") == "DONE": unique_rows[key]["Revision1"] = "DONE"
+            if row.get("Revision1") == "PENDING": 
+                if unique_rows[key].get("Revision1") != "DONE": unique_rows[key]["Revision1"] = "PENDING"
+            if row.get("Notes"): unique_rows[key]["Notes"] = row["Notes"]
 
     final_rows = []
     for r in unique_rows.values():
@@ -190,17 +194,17 @@ def main():
     md_lines.append("")
 
     for topic in final_topic_order:
-        md_lines.extend([f"## {topic}", "", "| Difficulty | Question | Companies | LeetCode | Search | Status |", "|---|---|---|---|---|---|"])
+        md_lines.extend([f"## {topic}", "", "| Difficulty | Question | Companies | LeetCode | Status | Rev1 | Notes |", "|---|---|---|---|---|---|---|"])
         topic_rows = [r for r in final_rows if r["TopicFolder"] == topic]
         for r in topic_rows:
             diff_cell = format_difficulty(r["Difficulty"])
             comp_cell = ", ".join([f"`{c}`" for c in r["CompanyFolder"].split(", ")])
-            # Question links to local FilePath
             question_link = f"[**{r['Question']}**]({r['FilePath']})"
-            # Dedicated columns for links
             leetcode_link = f"[Direct]({r['LeetCodeUrl']})"
-            search_link = f"[Search]({r['LeetCodeSearchUrl']})"
-            md_lines.append(f"| {diff_cell} | {question_link} | {comp_cell} | {leetcode_link} | {search_link} | {r['Status']} |")
+            status = r.get("Status", "TODO")
+            rev1 = r.get("Revision1", "")
+            notes = r.get("Notes", "")
+            md_lines.append(f"| {diff_cell} | {question_link} | {comp_cell} | {leetcode_link} | {status} | {rev1} | {notes} |")
         md_lines.append("")
 
     with open(MD_PATH, "w", encoding="utf-8") as f: f.write("\n".join(md_lines))

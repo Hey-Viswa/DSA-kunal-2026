@@ -190,16 +190,17 @@ def main():
     md_lines.append("")
 
     for topic in final_topic_order:
-        md_lines.extend([f"## {topic}", "", "| Difficulty | Question | Companies | Links | Status |", "|---|---|---|---|---|"])
+        md_lines.extend([f"## {topic}", "", "| Difficulty | Question | Companies | LeetCode | Search | Status |", "|---|---|---|---|---|---|"])
         topic_rows = [r for r in final_rows if r["TopicFolder"] == topic]
         for r in topic_rows:
             diff_cell = format_difficulty(r["Difficulty"])
             comp_cell = ", ".join([f"`{c}`" for c in r["CompanyFolder"].split(", ")])
             # Question links to local FilePath
             question_link = f"[**{r['Question']}**]({r['FilePath']})"
-            # Links column has Direct (LeetCode) and Search
-            links_cell = f"[Direct]({r['LeetCodeUrl']}) / [Search]({r['LeetCodeSearchUrl']})"
-            md_lines.append(f"| {diff_cell} | {question_link} | {comp_cell} | {links_cell} | {r['Status']} |")
+            # Dedicated columns for links
+            leetcode_link = f"[Direct]({r['LeetCodeUrl']})"
+            search_link = f"[Search]({r['LeetCodeSearchUrl']})"
+            md_lines.append(f"| {diff_cell} | {question_link} | {comp_cell} | {leetcode_link} | {search_link} | {r['Status']} |")
         md_lines.append("")
 
     with open(MD_PATH, "w", encoding="utf-8") as f: f.write("\n".join(md_lines))

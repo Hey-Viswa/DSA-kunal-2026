@@ -195,9 +195,10 @@ def main():
         for r in topic_rows:
             diff_cell = format_difficulty(r["Difficulty"])
             comp_cell = ", ".join([f"`{c}`" for c in r["CompanyFolder"].split(", ")])
-            # Restore Question as direct link + Search/File as links
-            question_link = f"[**{r['Question']}**]({r['LeetCodeUrl']})"
-            links_cell = f"[Search]({r['LeetCodeSearchUrl']}) / [File]({r['FilePath']})"
+            # Question links to local FilePath
+            question_link = f"[**{r['Question']}**]({r['FilePath']})"
+            # Links column has Direct (LeetCode) and Search
+            links_cell = f"[Direct]({r['LeetCodeUrl']}) / [Search]({r['LeetCodeSearchUrl']})"
             md_lines.append(f"| {diff_cell} | {question_link} | {comp_cell} | {links_cell} | {r['Status']} |")
         md_lines.append("")
 

@@ -6,8 +6,8 @@
 ## 🔥 ACTIVE DASHBOARD: 75-DAY GRIND
 | Metric | Status |
 | :--- | :--- |
-| **Current Goal** | `AP-AP063 Re-Indexing Strike` |
-| **Latest Win** | `AP072 - 1st Non-Repeating in Stream` 🧹 |
+| **Current Goal** | `AP071 - Valid Parenthesis` |
+| **Latest Win** | `AP031 - Aggressive cows` 🚀 |
 | **Next Target** | `AP071 - Valid Parenthesis` 🧠 |
 | **Focus** | Stack Psychology & Symmetry |
 

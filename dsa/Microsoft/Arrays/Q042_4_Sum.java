@@ -4,6 +4,25 @@ import java.util.*;
  * Question: 4 Sum
  * Logic: The "Russian Doll" reduction (4 Sum -> 3 Sum -> 2 Sum).
  * Analogy: A 4-Man Bobsled Team. We fix 2 leaders and send 2 scouts.
+ * 
+ * 🧠 THE VISUALIZATION (Bobsled Squad Search):
+ * 
+ * Sorted Array: [-2, -1, 0, 0, 1, 2] | Target: 0
+ * 
+ * [ -2,  -1,   0,   0,   1,   2 ]
+ *   ↑    ↑     ↑              ↑
+ *   i    j     L              R
+ * (L1) (L2) (Scout1)       (Scout2)
+ * 
+ * Sum = -2 + -1 + 0 + 2 = -1 (Too light! L++)
+ * Sum = -2 + -1 + 0 + 2 = 1  (Too heavy! R--)
+ * ... and so on.
+ * 
+ * 🔱 THE SENTINEL PROTOCOL:
+ * 1. Sorting: Essential for the Two-Pointer Scouts to work.
+ * 2. Nested Anchors: Outer loops (i, j) fix the leaders.
+ * 3. Duplicate Guards: 'if(nums[i] == nums[i-1]) continue' prevents clone squads.
+ * 4. Long Casting: Prevents overflow during the 4-way addition.
  */
 public class Q042_4_Sum {
     

@@ -4,3 +4,8 @@ out/
 
 ### Java ###
 *.class
+
+### Local artifacts ###
+.antigravitycli/
+snapshot-*.json
+snapshot-*.json.dump.txt

@@ -25,6 +25,6 @@ public class Q018_Last_Stone_Weight {
     }
 
     public static void main(String[] args) {
-
+        // Ready to build the matrix : hehe
     }
 }

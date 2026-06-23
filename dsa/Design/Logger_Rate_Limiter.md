@@ -16,7 +16,7 @@ Store the last timestamp each message was printed. On a new call, check if `time
 | 2 | 2 | "bar" | {foo:1,bar:2} | true |
 | 3 | 3 | "foo" | unchanged | false (3-1<10) |
 | 4 | 8 | "bar" | unchanged | false (8-2<10) |
-| 5 | 10 | "foo" | {foo:10} | false (10-1<10) |
+| 5 | 10 | "foo" | unchanged | false (10-1<10) |
 | 6 | 11 | "foo" | {foo:11} | true (11-1>=10) |
 
 ## 🐌 Brute Force

@@ -21,7 +21,7 @@ Merge sort divides and at each merge step counts:
 | [3,5],[2,4] | [3,5] | [2,4] | 2 then 2→4 pass |
 | ...etc. | | | total=8 |
 
-Total inversions in [5,3,2,4,1] = 7 (pairs: (5,3),(5,2),(5,4),(5,1),(3,2),(3,1),(2,1) = 7 wait: (5,3),(5,2),(5,4),(5,1),(3,2),(3,1),(4,1) = 7).
+Total inversions in [5,3,2,4,1] = 8 (pairs: (5,3),(5,2),(5,4),(5,1),(3,2),(3,1),(2,1),(4,1)).
 
 During merge of sorted halves: when `right[j] < left[i]`, all elements left[i..mid] (which are all >= left[i]) are inversions with right[j]. Add `mid - i + 1` to count.
 

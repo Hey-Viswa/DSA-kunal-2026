@@ -2,7 +2,7 @@
 
 > **Source:** Apna Sheet · **Difficulty:** `Easy` · **Topic:** Arrays
 > **Companies:** Amazon, Directi, Flipkart, Greyorange, Microsoft, Mobicip, Morganstanley, Oracle, Payu, Visa
-> **LeetCode:** [buy-and-sell-stocks-i](https://leetcode.com/problems/buy-and-sell-stocks-i/)
+> **LeetCode:** [best-time-to-buy-and-sell-stock](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/)
 > **Status:** ✅ DONE · **Last solved:** 18/05/2026 · **Revision 1:** PENDING
 
 Given an array `prices` where `prices[i]` is the price of a stock on day `i`, you may

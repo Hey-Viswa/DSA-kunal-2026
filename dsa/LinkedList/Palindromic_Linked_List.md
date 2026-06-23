@@ -16,7 +16,7 @@ Step 1 — Find middle:
 | slow | fast |
 |------|------|
 | 1 | 1 |
-| 2 | 2 (fast.next=2) |
+| 2 | 2 (fast.next=1) |
 | 2 | null (end) |
 Middle = node(2) (second 2).
 

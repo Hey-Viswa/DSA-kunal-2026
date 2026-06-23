@@ -15,17 +15,17 @@ A vertex with **in-degree 0** has no dependencies — it can go first. After "re
 | Step | Queue | In-degrees change | Order |
 |------|-------|------------------|-------|
 | Init | [4,5] | — | [] |
-| Pop 5 | [4,2,0] | in[2]→0, in[0] via 5 | [5] |
-| Pop 4 | [2,0,1] | in[0]→0 (already 0), in[1] via 4 | [5,4] |
-| Pop 2 | [0,1,3] | in[3]→0 | [5,4,2] |
-| Pop 0 | [1,3] | — | [5,4,2,0] |
-| Pop 1 | [3] | — | [5,4,2,0,1] |
-| Pop 3 | [] | in[1]→already 0 | [5,4,2,0,1,3] |
+| Pop 4 | [5] (in[0]→1, in[1]→1; neither reaches 0) | in[0]→1, in[1]→1 | [4] |
+| Pop 5 | [2,0] | in[2]→0 enqueue 2, in[0]→0 enqueue 0 | [4,5] |
+| Pop 2 | [0,3] | in[3]→0 enqueue 3 | [4,5,2] |
+| Pop 0 | [3] | no neighbors | [4,5,2,0] |
+| Pop 3 | [1] | in[1]→0 enqueue 1 | [4,5,2,0,3] |
+| Pop 1 | [] | no neighbors | [4,5,2,0,3,1] |
 
 ## 🐌 Brute Force
-DFS-based topological sort: post-order DFS, push to stack, reverse stack at end.
-- **Time:** O(V + E)
-- **Space:** O(V)
+Try all permutations of vertices and check if every edge u→v has u before v. **Time: O(V! · E) / Space: O(V).**
+
+**Alternative approach (same complexity as optimal):** DFS-based topological sort — post-order DFS, push to stack, pop for result. O(V+E) time, O(V) space. Neither is truly "brute force" at the algorithmic level.
 
 ## ⚡ Optimal
 **Kahn's Algorithm (BFS):**

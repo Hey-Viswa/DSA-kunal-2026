@@ -32,7 +32,7 @@ Trace one path:
 | (2,0)    | R         | "DDR"       |
 | (2,1)    | D         | "DDRD"      |
 | (3,1)    | R         | "DDRDR"     |
-| (3,2)    | R         | "DDRDРR"    |
+| (3,2)    | R         | "DDRDRR"    |
 | (3,3)    | Reached!  | "DDRDRR" ✓  |
 
 ## 🐌 Brute Force

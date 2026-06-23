@@ -1,7 +1,7 @@
 # Minimum No of Swaps
 > **Source:** Core Roadmap · **Difficulty:** `Medium` · **Topic:** `Greedy` · **ID:** Q011
 > **Companies:** Amazon
-> **LeetCode:** [minimum-no-of-swap](https://leetcode.com/problems/minimum-no-of-swap/)
+> **LeetCode:** [minimum-swaps-to-sort](https://www.geeksforgeeks.org/problems/minimum-swaps/) (GFG — no canonical LeetCode equivalent)
 > **Status:** ⬜ TODO — solve it yourself
 
 ## 📘 Problem

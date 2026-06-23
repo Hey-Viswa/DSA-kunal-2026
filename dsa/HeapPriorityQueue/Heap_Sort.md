@@ -1,7 +1,7 @@
 # Heap Sort
 > **Source:** Apna Sheet · **Difficulty:** `Medium` · **Topic:** `HeapPriorityQueue` · **ID:** AP124
 > **Companies:** Amazon, Apple, Meta, Phonepe, Salesforce
-> **LeetCode:** [heap-sort](https://leetcode.com/problems/heap-sort/)
+> **LeetCode:** [sort-an-array](https://leetcode.com/problems/sort-an-array/)
 > **Status:** ⬜ TODO — solve it yourself
 
 ## 📘 Problem
@@ -16,8 +16,8 @@ Think of it like a tournament bracket — you first run everyone through to find
 
 | Step | Action | Array |
 |------|--------|-------|
-| Build heap (heapify from n/2-1) | heapify index 1 → swap 10,5 | `[4, 10, 3, 5, 1]` |
-| heapify index 0 → swap 4,10 | root becomes 10 | `[10, 5, 3, 4, 1]` |
+| Build heap (heapify from n/2-1) | heapify index 1 → no swap (10 > children 5,1) | `[4, 10, 3, 5, 1]` |
+| heapify index 0 → swap 4,10, then sift: swap 4,5 | root becomes 10 | `[10, 5, 3, 4, 1]` |
 | Heap built | max-heap ready | `[10, 5, 3, 4, 1]` |
 | Extract 1 | swap arr[0] & arr[4], heapify(0,4) | `[5, 4, 3, 1, 10]` |
 | Extract 2 | swap arr[0] & arr[3], heapify(0,3) | `[4, 1, 3, 5, 10]` |

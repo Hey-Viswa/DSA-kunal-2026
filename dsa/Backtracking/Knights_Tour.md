@@ -26,13 +26,14 @@ Given an `n × n` chessboard, find a sequence of knight moves such that the knig
 | +2  | -1  |
 | +2  | +1  |
 
-**4×4 board — first valid tour (example):**
+**5×5 board — first valid tour from (0,0) (note: 4×4 has no complete knight's tour):**
 
-| 1  | 14 | 9  | 20 |
-|----|----|----|-----|
-| 8  | 19 | 2  | 15 |
-| 13 | 10 | 21 | 4  |
-| 18 | 7  | 16 | 3  |
+| 1  | 18 | 5  | 10 | 3  |
+|----|----|----|----|----|
+| 6  | 11 | 2  | 19 | 14 |
+| 17 | 22 | 13 | 4  | 9  |
+| 12 | 7  | 24 | 15 | 20 |
+| 23 | 16 | 21 | 8  | 25 |
 
 ## 🐌 Brute Force
 

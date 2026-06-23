@@ -1,7 +1,7 @@
 # Top View of a Tree
 > **Source:** Apna Sheet · **Difficulty:** `Medium` · **Topic:** `Trees` · **ID:** AP094
 > **Companies:** Amazon, Flipkart, Google, Jpmorgan, Meta, Oracle, Uber
-> **LeetCode:** [top-view-of-binary-tree](https://leetcode.com/problems/top-view-of-binary-tree/)
+> **LeetCode:** [N/A — GFG: top-view-of-binary-tree](https://www.geeksforgeeks.org/print-nodes-top-view-binary-tree/)
 > **Status:** ⬜ TODO — solve it yourself
 
 ## 📘 Problem

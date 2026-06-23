@@ -12,19 +12,20 @@ Given an array of n+1 integers where each integer is in [1, n], there is exactly
 
 Array: [1, 3, 4, 2, 2] (indices 0-4, values are next pointers)
 
-| Step | slow | fast | nums[slow] | nums[fast] |
-|------|------|------|------------|------------|
-| start | 0 | 0 | — | — |
-| 1 | 1 | 3 | nums[0]=1 | nums[nums[0]]=nums[1]=3 |
-| 2 | 3 | 2 | nums[1]=3 | nums[nums[3]]=nums[2]=4 |
-| 3 | 2 | 2 | — | met! |
+| Step | slow | fast | notes |
+|------|------|------|-------|
+| start | 0 | 0 | — |
+| 1 | 1 | 3 | slow=nums[0]=1; fast=nums[nums[0]]=nums[1]=3 |
+| 2 | 3 | 4 | slow=nums[1]=3; fast=nums[nums[3]]=nums[2]=4 |
+| 3 | 2 | 4 | slow=nums[3]=2; fast=nums[nums[4]]=nums[2]=4 |
+| 4 | 4 | 4 | slow=nums[2]=4; fast=nums[nums[4]]=nums[2]=4; met! |
 
-Now reset slow to 0, advance both by 1 until they meet:
+Now reset slow to 0, keep fast at meeting point (4), advance both by 1 until they meet:
 
 | Step | slow | fast |
 |------|------|------|
-| 1 | 1 | 4 |
-| 2 | 3 | 2 |
+| 1 | 1 | 2 |
+| 2 | 3 | 4 |
 | 3 | 2 | 2 | ← meet at 2 = duplicate |
 
 ## 🐌 Brute Force
@@ -45,13 +46,13 @@ Sort the array and check adjacent elements; or use a HashSet to detect the first
 Mnemonic: **MEET** — Move pointers, Entry point = duplicate.
 
 ## ⚠️ Pitfalls
-- Start both pointers at `nums[0]` (index 0's value), not at index 0 itself, to enter the list properly.
-- Phase 2: reset slow to index 0 (not nums[0]), advance both one step at a time.
+- Start both pointers at index `0` (not `nums[0]`); they each take their first step via `nums[slow]` / `nums[nums[fast]]`.
+- Phase 2: reset slow to index 0, keep fast at the phase-1 meeting point, advance both one step at a time.
 - This only works because values are in [1,n] — no zeros and no out-of-bounds access.
 - If constraints allow sorting or modification, simpler O(n log n) or sign-marking solutions exist.
 
 ## ✍️ Your turn
-1. Initialize `slow = nums[0]`, `fast = nums[0]`.
+1. Initialize `slow = 0`, `fast = 0` (start at index 0).
 2. Phase 1: do `slow = nums[slow]; fast = nums[nums[fast]]` until `slow == fast`.
 3. Phase 2: `slow = 0`. Do `slow = nums[slow]; fast = nums[fast]` until `slow == fast`.
 4. Return `slow`.

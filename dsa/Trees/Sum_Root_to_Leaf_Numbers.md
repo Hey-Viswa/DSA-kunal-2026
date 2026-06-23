@@ -49,4 +49,4 @@ Mnemonic: "Multiply by 10 going down; leaf is where you cash out."
 2. Compute `currentNum = currentNum * 10 + node.val`.
 3. If leaf (both children null), return `currentNum`.
 4. Return `dfs(left, currentNum) + dfs(right, currentNum)`.
-5. Dry-run tree [4,9,0,5,1] in your notebook (expect 4×100 + 9×10+5 + 9×10+1 + 0 = 1026).
+5. Dry-run tree [4,9,0,5,1] in your notebook (paths: 4→9→5=495, 4→9→1=491, 4→0=40; expect 495+491+40 = 1026).

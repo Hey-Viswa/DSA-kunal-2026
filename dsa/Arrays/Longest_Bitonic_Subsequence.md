@@ -1,7 +1,7 @@
 # Longest Bitonic Subsequence
 > **Source:** Apna Sheet · **Difficulty:** `Easy` · **Topic:** `Arrays` · **ID:** AP178
 > **Companies:** Amazon, Google, Meta, Microsoft
-> **LeetCode:** [longest-ideal-subsequence](https://leetcode.com/problems/longest-ideal-subsequence/)
+> **LeetCode:** [longest-bitonic-subsequence](https://www.geeksforgeeks.org/longest-bitonic-subsequence/)
 > **Status:** ⬜ TODO — solve it yourself
 
 ## 📘 Problem

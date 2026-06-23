@@ -2,7 +2,7 @@
 
 > **Source:** Apna Sheet · **Difficulty:** `Easy` · **Topic:** `Strings` · **ID:** AP042
 > **Companies:** Unspecified
-> **LeetCode:** [kmp-algorithm](https://leetcode.com/problems/kmp-algorithm/)
+> **LeetCode:** [find-the-index-of-the-first-occurrence-in-a-string](https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/)
 > **Status:** ⬜ TODO — solve it yourself
 
 ## 📘 Problem

@@ -1,29 +1,27 @@
 # Buy and Sell Stocks II
 > **Source:** Apna Sheet · **Difficulty:** `Hard` · **Topic:** `Arrays` · **ID:** AP172
 > **Companies:** Amazon, Google, Infosys, Meta, Microsoft
-> **LeetCode:** [buy-and-sell-stocks-ii](https://leetcode.com/problems/buy-and-sell-stocks-ii/)
+> **LeetCode:** [best-time-to-buy-and-sell-stock-iii](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii/)
 > **Status:** ⬜ TODO — solve it yourself
 
 ## 📘 Problem
-Given an array `prices` where `prices[i]` is the price on day i, find the maximum profit with unlimited transactions — you may buy and sell multiple times, but you can only hold at most one share at a time. (LeetCode 122 is the greedy version; this AP172 entry likely refers to the DP variant with at most 2 transactions — LeetCode 123. Treating as LeetCode 123: Best Time to Buy and Sell Stock III.)
-
-> Note: Interpreting as "at most 2 transactions" (LC 123), the most common interview "Hard" variant.
+Given an array `prices` where `prices[i]` is the price on day i, find the maximum profit with **at most 2 transactions** — you may buy and sell at most twice, but you can only hold at most one share at a time. (LeetCode 123: Best Time to Buy and Sell Stock III — the "Hard" variant.)
 
 ## 🧠 Intuition & Visualization
 State machine with 4 states: `buy1`, `sell1`, `buy2`, `sell2`. On each day, update them greedily:
 
-**Dry run for prices = [3,3,5,0,0,3,1,4]:**
+**Dry run for prices = [3,3,5,0,0,3,1,4]:** (init: buy1=buy2=-∞, sell1=sell2=0)
 
 | Day | Price | buy1 | sell1 | buy2 | sell2 |
 |-----|-------|------|-------|------|-------|
 | 0 | 3 | -3 | 0 | -3 | 0 |
 | 1 | 3 | -3 | 0 | -3 | 0 |
 | 2 | 5 | -3 | 2 | -3 | 2 |
-| 3 | 0 | -0 | 2 | -2 | 2 |
-| 4 | 0 | 0 | 2 | -2 | 2 |
-| 5 | 3 | 0 | 3 | -(-1) → 1 | 4 → but 3+3=6 |
-| 6 | 1 | 0 | 3 | 3-1=2 buy2=-2 | max(6,2+1)=6 |
-| 7 | 4 | 0 | 3 | ... | **6** |
+| 3 | 0 | 0 | 2 | 2 | 2 |
+| 4 | 0 | 0 | 2 | 2 | 2 |
+| 5 | 3 | 0 | 3 | 2 | 5 |
+| 6 | 1 | 0 | 3 | 2 | 5 |
+| 7 | 4 | 0 | 4 | 2 | **6** |
 
 Answer = 6.
 

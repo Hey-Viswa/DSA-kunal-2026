@@ -12,19 +12,21 @@ Given an m×n grid where each cell is 0 (empty), 1 (fresh orange), or 2 (rotten 
 
 **Example:**
 ```
-Grid:      Minute 0:    Minute 1:    Minute 2:
-2 1 1      2 1 1        2 2 1        2 2 2
-1 1 0  →   R 1 0    →   2 2 0    →   2 2 0
-0 1 1      0 1 1        0 1 1        0 2 2
+Grid:      Minute 1:    Minute 2:    Minute 3:    Minute 4:
+2 1 1      2 2 1        2 2 2        2 2 2        2 2 2
+1 1 0  →   2 1 0    →   2 2 0    →   2 2 0    →   2 2 0
+0 1 1      0 1 1        0 1 1        0 2 1        0 2 2
 ```
 
-| Minute | BFS Queue (cells rotting this round) | Fresh left |
-|--------|-------------------------------------|------------|
-| 0      | [(0,0)]                             | 5          |
-| 1      | [(0,1),(1,0)]                       | 3          |
-| 2      | [(0,2),(1,1),(2,1)]                 | 0          |
+| Minute | Newly rotten cells | Fresh left |
+|--------|-------------------|------------|
+| 0      | (start) — source: (0,0) | 6 |
+| 1      | (0,1),(1,0)       | 4          |
+| 2      | (0,2),(1,1)       | 2          |
+| 3      | (2,1)             | 1          |
+| 4      | (2,2)             | 0          |
 
-Answer: 2 minutes.
+Answer: **4 minutes**.
 
 ## 🐌 Brute Force
 Simulate minute by minute: scan the whole grid each minute to find freshly-rotten neighbors.

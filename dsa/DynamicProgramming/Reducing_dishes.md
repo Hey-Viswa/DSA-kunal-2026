@@ -23,7 +23,7 @@ Sorted desc: `[5, 0, -1, -8, -9]`
 | -1 | -1 | 4 | 4 | yes (>0) |
 | -8 | -8 | -4 | -4 | no (<0) |
 
-Max total = 5*1 + 0*2 + (-1)*3 = 5+0-3 = **14**.
+Max total = (-1)*1 + 0*2 + 5*3 = -1+0+15 = **14**.
 
 ## 🐌 Brute Force
 Try all subsets, for each subset try all orderings, compute coefficient. O(n! × 2^n). Completely impractical.

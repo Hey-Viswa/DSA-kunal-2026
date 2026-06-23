@@ -1,7 +1,7 @@
 # Egg Dropping
 > **Source:** Apna Sheet · **Difficulty:** `Medium` · **Topic:** `DynamicProgramming` · **ID:** AP177
 > **Companies:** Amazon, Deshaw, GoldmanSachs, Google, Hike, Makemytrip, Microsoft, Myntra, Oracle, Samsung, Vmware
-> **LeetCode:** [egg-dropping](https://leetcode.com/problems/egg-dropping/)
+> **LeetCode:** [super-egg-drop](https://leetcode.com/problems/super-egg-drop/)
 > **Status:** ⬜ TODO — solve it yourself
 
 ## 📘 Problem

@@ -26,7 +26,7 @@ Combined sorted: [1,2,3], median = 2.0
 
 **Example 2:** `nums1=[1,2]`, `nums2=[3,4]`
 - Partition: i=1, j=1 → left=[1,3], right=[2,4] → 3>2 invalid → shift right
-- i=2, j=0 → left=[1,2], right=[3,4] → 2≤3, -∞≤3 → valid → median=(2+3)/2=2.5
+- i=2, j=0 → left=[1,2], right=[3,4] → 2≤3, -∞≤+∞ → valid → median=(2+3)/2=2.5
 
 ## 🐌 Brute Force
 Merge both sorted arrays (O(m+n)), find median directly.

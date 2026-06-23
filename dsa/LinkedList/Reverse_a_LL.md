@@ -2,7 +2,7 @@
 
 > **Source:** Apna Sheet · **Difficulty:** `Medium` · **Topic:** `LinkedList` · **ID:** AP055
 > **Companies:** Adobe, Amazon, Apple, Google, Jpmorgan, Meta, Microsoft, Oracle, Paypal, Qualcomm, Tcs
-> **LeetCode:** [reverse-a](https://leetcode.com/problems/reverse-a/)
+> **LeetCode:** [reverse-linked-list](https://leetcode.com/problems/reverse-linked-list/)
 > **Status:** ⬜ TODO — solve it yourself
 
 ## 📘 Problem

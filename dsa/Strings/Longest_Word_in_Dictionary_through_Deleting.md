@@ -20,7 +20,7 @@ Example: `s = "abpcplea"`, `dictionary = ["ale","apple","monkey","plea"]`
 | ale | a(0)→l(4)→e(6) ✓ | 3 |
 | apple | a(0)→p(2)→p(4)→l(5)→e(6) ✓ | 5 |
 | monkey | m? not in s ✗ | — |
-| plea | p(2)→l(5)→e(6)→a? no 'a' after 6 ✗ | — |
+| plea | p(2)→l(5)→e(6)→a(7) ✓ | 4 |
 
 Longest valid: "apple" (length 5). Answer: `"apple"`.
 

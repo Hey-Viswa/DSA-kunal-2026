@@ -2,7 +2,7 @@
 
 > **Source:** Apna Sheet · **Difficulty:** `Medium` · **Topic:** `LinkedList` · **ID:** AP057
 > **Companies:** Amazon, Belzabar, Brocade, Factset, Flipkart, Makemytrip, Microsoft, Oatssystems, Oracle, Samsung, Synopsys, Zoho
-> **LeetCode:** [merge-2-sorted](https://leetcode.com/problems/merge-two-sorted-lists/)
+> **LeetCode:** [merge-two-sorted-lists](https://leetcode.com/problems/merge-two-sorted-lists/)
 > **Status:** ⬜ TODO — solve it yourself
 
 ## 📘 Problem

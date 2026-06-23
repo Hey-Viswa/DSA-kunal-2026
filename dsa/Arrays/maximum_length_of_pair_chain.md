@@ -22,7 +22,7 @@ After sorting by end: [[1,2],[2,3],[3,4]]
 
 Answer = 2.
 
-**pairs = [[-6,9],[1,6],[8,10],[-1,4],[[-2,-1]]]** → sort by right, greedy gives 3.
+**pairs = [[-6,9],[1,6],[8,10],[-1,4],[-2,-1]]** → sort by right, greedy gives 3.
 
 ## 🐌 Brute Force
 Sort by start; try all subsequences checking chain validity. DP approach: `dp[i] = max(dp[j]+1)` for all j < i where `pairs[j][1] < pairs[i][0]`. **Time: O(n²) / Space: O(n).**

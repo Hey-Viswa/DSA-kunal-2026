@@ -1,7 +1,7 @@
 # Unique BSTs
 > **Source:** Apna Sheet · **Difficulty:** `Medium` · **Topic:** `Trees` · **ID:** AP170
 > **Companies:** Amazon, Google, Microsoft, Oracle, Towerresearchcapital
-> **LeetCode:** [unique-bsts](https://leetcode.com/problems/unique-bsts/)
+> **LeetCode:** [unique-binary-search-trees](https://leetcode.com/problems/unique-binary-search-trees/)
 > **Status:** ⬜ TODO — solve it yourself
 
 ## 📘 Problem

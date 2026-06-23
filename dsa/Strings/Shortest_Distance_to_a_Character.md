@@ -16,8 +16,8 @@ s = "loveleetcode", c = 'e'
 |-----|---|---|---|---|---|---|---|---|---|---|----|----|
 | char | l | o | v | e | l | e | e | t | c | o | d  | e  |
 | L→R | ∞ | ∞ | ∞ | 0 | 1 | 0 | 0 | 1 | 2 | 3 | 4  | 0  |
-| R←L | 3 | 2 | 1 | 0 | 1 | 0 | 0 | 1 | 2 | 3 | 1  | 0  |
-| min | 3 | 2 | 1 | 0 | 1 | 0 | 0 | 1 | 2 | 3 | 1  | 0  |
+| R←L | 3 | 2 | 1 | 0 | 1 | 0 | 0 | 1 | 2 | 2 | 1  | 0  |
+| min | 3 | 2 | 1 | 0 | 1 | 0 | 0 | 1 | 2 | 2 | 1  | 0  |
 
 ## 🐌 Brute Force
 For each index i, scan all positions of c and take minimum distance. **Time: O(n·m)** where m = occurrences of c. **Space: O(1)** extra. Fine for small inputs but O(n²) worst case.

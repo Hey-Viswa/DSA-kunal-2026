@@ -42,7 +42,7 @@ The pruning (divisibility check) makes this much faster than generating all perm
 - Positions are 1-indexed in the problem but your array may be 0-indexed — be consistent.
 - The divisibility check is symmetric but write both conditions: `num%pos==0 || pos%num==0`.
 - Don't forget to unmark visited (backtrack step).
-- n can be up to 15 — n! = 1.3 billion but pruning keeps it fast; don't skip backtracking.
+- n can be up to 15 — n! ≈ 1.3 trillion but pruning keeps it fast; don't skip backtracking.
 
 ## ✍️ Your turn
 1. Initialize `visited[1..n] = false`, count = 0.

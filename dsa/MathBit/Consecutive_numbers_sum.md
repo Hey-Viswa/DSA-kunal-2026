@@ -65,5 +65,5 @@ Max k is approximately O(sqrt(n)) since `k*(k-1)/2 < n` implies `k < sqrt(2n)`.
 1. Initialize `count = 0`, `k = 1`.
 2. While `(long)k*(k-1)/2 < n`: check if `(n - k*(k-1)/2) % k == 0`; if yes, `count++`. Increment k.
 3. Return `count`.
-4. Dry-run `n=5` in your notebook: k=1→5 ✓, k=2→2 ✓ (2+3), k=3→check. Count should be 3.
+4. Dry-run `n=5` in your notebook: k=1→5 ✓, k=2→2 ✓ (2+3), k=3→(5-3)/3=2/3 ✗. Count should be 2.
 5. Verify with `n=1`: only k=1 works → count=1.

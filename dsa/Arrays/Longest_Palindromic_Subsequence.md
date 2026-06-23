@@ -10,14 +10,16 @@ Given a string `s`, find the length of its longest palindromic subsequence. A su
 ## 🧠 Intuition & Visualization
 **Key insight:** LPS(s) = LCS(s, reverse(s)). A palindromic subsequence reads the same forward and backward — so it's a common subsequence of `s` and its reverse.
 
-**Dry run for s = "bbbab":**
+**Dry run for s = "bbbab", rev = "babbb":**
+
+LCS table: rows = rev = "babbb", cols = s = "bbbab"
 
 | | "" | b | b | b | a | b |
 |---|---|---|---|---|---|---|
 | "" | 0 | 0 | 0 | 0 | 0 | 0 |
 | b | 0 | 1 | 1 | 1 | 1 | 1 |
-| a | 0 | 1 | 1 | 1 | 1 | 1 |
-| b | 0 | 1 | 2 | 2 | 2 | 2 |
+| a | 0 | 1 | 1 | 1 | 2 | 2 |
+| b | 0 | 1 | 2 | 2 | 2 | 3 |
 | b | 0 | 1 | 2 | 3 | 3 | 3 |
 | b | 0 | 1 | 2 | 3 | 3 | **4** |
 

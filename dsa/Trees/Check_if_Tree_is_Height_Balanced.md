@@ -26,9 +26,9 @@ The smart approach: combine height-checking and balance-checking in a single bot
 
 | Node | Left height | Right height | Diff | Balanced? |
 |------|-------------|--------------|------|-----------|
-| 3 | -1 | -1 | 0 | Yes, return 0 |
-| 2 | 0 | -1 (null) | 1 | Yes, return 1 |
-| 1 | 1 | -1 (null) | 2 | **No — return sentinel -1** |
+| 3 | 0 (null) | 0 (null) | 0 | Yes, return 1 |
+| 2 | 1 | 0 (null) | 1 | Yes, return 2 |
+| 1 | 2 | 0 (null) | 2 | **No — return sentinel -1** |
 
 Final answer: **not balanced.**
 

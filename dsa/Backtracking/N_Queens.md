@@ -33,7 +33,7 @@ Q . . .
 
 ## 🐌 Brute Force
 
-Try every permutation of column assignments for the n rows, check each for diagonal conflicts. **Time:** O(n! · n) · **Space:** O(n)
+Try every permutation of column assignments for the n rows, check each for diagonal conflicts. **Time:** O(n! · n²) · **Space:** O(n)
 
 ## ⚡ Optimal
 

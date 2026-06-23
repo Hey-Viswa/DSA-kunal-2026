@@ -1,7 +1,7 @@
 # Defanged IP Address
 > **Source:** Core Roadmap · **Difficulty:** `Easy` · **Topic:** `Strings` · **ID:** Q037
 > **Companies:** Microsoft
-> **LeetCode:** [validate-ip-address](https://leetcode.com/problems/validate-ip-address/)
+> **LeetCode:** [defanging-an-ip-address](https://leetcode.com/problems/defanging-an-ip-address/)
 > **Status:** ⬜ TODO — solve it yourself
 
 ## 📘 Problem

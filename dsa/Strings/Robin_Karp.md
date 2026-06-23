@@ -2,7 +2,7 @@
 
 > **Source:** Apna Sheet · **Difficulty:** `Easy` · **Topic:** `Strings` · **ID:** AP043
 > **Companies:** Unspecified
-> **LeetCode:** [robin-karp](https://leetcode.com/problems/robin-karp/)
+> **LeetCode:** [find-the-index-of-the-first-occurrence-in-a-string](https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/)
 > **Status:** ⬜ TODO — solve it yourself
 
 ## 📘 Problem

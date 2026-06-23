@@ -1,7 +1,7 @@
 # Longest Common Substring
 > **Source:** Apna Sheet · **Difficulty:** `Hard` · **Topic:** `Trees` · **ID:** AP165
 > **Companies:** Amazon, Atlassian, GoldmanSachs, Google, Ibm, Intuit, Paypal, Salesforce
-> **LeetCode:** [longest-common-subpath](https://leetcode.com/problems/longest-common-subpath/)
+> **LeetCode:** [N/A — GFG: longest-common-substring](https://www.geeksforgeeks.org/longest-common-substring-dp-29/)
 > **Status:** ⬜ TODO — solve it yourself
 
 ## 📘 Problem

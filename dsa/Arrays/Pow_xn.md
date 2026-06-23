@@ -1,7 +1,7 @@
 # Pow xn
 > **Source:** Apna Sheet · **Difficulty:** `Easy` · **Topic:** `Arrays` · **ID:** AP007
 > **Companies:** Unspecified
-> **LeetCode:** [pow-x-n](https://leetcode.com/problems/pow-x-n/)
+> **LeetCode:** [powx-n](https://leetcode.com/problems/powx-n/)
 > **Status:** ⬜ TODO — solve it yourself
 
 ## 📘 Problem
@@ -21,7 +21,7 @@ If n is odd: `x^n = x * x^(n-1)`. If n is even: `x^n = (x^(n/2))^2`.
 | pow(2, 1) | 2 | 1 | 2 * (2^0) |
 | pow(2, 0) | 2 | 0 | 1 |
 
-2^10 = 1024 in just 4 multiplications instead of 9.
+2^10 = 1024 in just 5 multiplications instead of 9.
 
 ## 🐌 Brute Force
 Multiply x by itself n times in a loop.

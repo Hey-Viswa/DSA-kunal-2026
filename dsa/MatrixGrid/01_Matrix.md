@@ -15,8 +15,8 @@ Think of it as multi-source BFS: instead of starting from each `1` and hunting f
 | Step | Queue (cell → dist) | Cell stamped |
 |------|---------------------|--------------|
 | Init | (0,0)0,(0,1)0,(0,2)0,(1,0)0,(1,2)0 | all 0s = 0 |
-| L1 | neighbors of 0-cells | (1,1)→1 |
-| L2 | neighbors of (1,1) | (2,0)→1,(2,1)→2,(2,2)→1 |
+| L1 | neighbors of 0-cells | (1,1)→1, (2,0)→1, (2,2)→1 |
+| L2 | neighbors of (1,1) | (2,1)→2 |
 
 Result: `[[0,0,0],[0,1,0],[1,2,1]]`
 

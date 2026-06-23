@@ -14,7 +14,7 @@ Precompute total sum. For each index i, left sum = prefix[i], right sum = total 
 |-----|---|---|---|---|---|---|
 | nums | 1 | 7 | 3 | 6 | 5 | 6 |
 | leftSum | 0 | 1 | 8 | 11 | 17 | 22 |
-| rightSum (total=28-nums[i]-leftSum) | 27 | 20 | 14 | 11 | 6 | 0 |
+| rightSum (total=28-nums[i]-leftSum) | 27 | 20 | 17 | 11 | 6 | 0 |
 | equal? | N | N | N | **Y(i=3)** | N | N |
 
 Pivot at index 3: leftSum=11, rightSum=11.

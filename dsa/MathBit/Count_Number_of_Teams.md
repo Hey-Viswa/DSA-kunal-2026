@@ -28,13 +28,11 @@ For j=2 (rating[j]=3):
 
 | j | rating[j] | leftSmall | leftLarge | rightSmall | rightLarge | inc | dec |
 |---|-----------|-----------|-----------|------------|------------|-----|-----|
-| 0 | 2 | 0 | 0 | 2 | 2 | 0 | 0 |
-| 1 | 5 | 1 | 0 | 1 | 2 | 0+2=2 | 0 |
+| 1 | 5 | 1 | 0 | 3 | 0 | 0 | 0 |
 | 2 | 3 | 1 | 1 | 1 | 1 | 1 | 1 |
 | 3 | 4 | 2 | 1 | 1 | 0 | 0 | 1 |
-| 4 | 1 | 0 | 4 | 0 | 0 | 0 | 0 |
 
-Total = 3 teams (increasing: 2+1=3; decreasing: 0+1+1=2) — wait, total = 3.
+Total = 3 teams (increasing: 0+1+0=1; decreasing: 0+1+1=2; grand total = 3).
 
 ## 🐌 Brute Force
 

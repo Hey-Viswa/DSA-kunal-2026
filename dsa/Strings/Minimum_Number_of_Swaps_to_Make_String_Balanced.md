@@ -10,18 +10,18 @@ You are given a string `s` of even length consisting only of `[` and `]`. You ca
 ## 🧠 Intuition & Visualization
 Count mismatched pairs: scan left to right, track unmatched `]` using a counter. When you see `[`, it can cancel an unmatched `]`. At the end, any remaining unmatched `]` count is the number of "bad" close brackets. Each swap fixes 2 mismatches (swapping one `]...[` pair), so answer is `ceil(mismatch / 2)`.
 
-**Example:** `s = "]]][[["` 
+**Example:** `s = "]]][[["` (open tracks unmatched `[`, unmatched tracks unmatched `]`)
 
-| i | char | unmatched ] |
-|---|------|-------------|
-| 0 | ] | 1 |
-| 1 | ] | 2 |
-| 2 | ] | 3 |
-| 3 | [ | 2 |
-| 4 | [ | 1 |
-| 5 | [ | 0 |
+| i | char | open | unmatched |
+|---|------|------|-----------|
+| 0 | ] | 0 | 1 |
+| 1 | ] | 0 | 2 |
+| 2 | ] | 0 | 3 |
+| 3 | [ | 1 | 3 |
+| 4 | [ | 2 | 3 |
+| 5 | [ | 3 | 3 |
 
-Wait, recount: unmatched stays at 3 since `[` reduces it. Final unmatched `]` = max observed / effective = count of unmatched `]` after full scan. With 3 unmatched `]`, we need `ceil(3/2) = 2` swaps.
+Final unmatched `]` = 3. Answer = `(3+1)/2 = 2` swaps.
 
 ## 🐌 Brute Force
 Try all pairs of positions to swap, check balance after each, use BFS to find minimum. O(n² × n) — impractical.

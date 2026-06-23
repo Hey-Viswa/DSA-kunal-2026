@@ -25,7 +25,9 @@ Think of task dependencies: finish all sub-tasks before adding the parent task t
 Valid topological order: **4 5 2 3 1 0** (or **5 4 2 3 1 0** etc.)
 
 ## 🐌 Brute Force
-Kahn's BFS algorithm (in-degree approach) — both give O(V+E). BFS is often more intuitive; DFS uses the stack-based post-order trick.
+Try all permutations of vertices and check if every edge u→v has u before v. **Time: O(V! · E) / Space: O(V).**
+
+**Alternative approach (same complexity as optimal):** Kahn's BFS (in-degree peeling) — O(V+E). BFS is often more intuitive; DFS uses the stack-based post-order trick. Both are equally optimal.
 
 ## ⚡ Optimal
 **DFS + Stack (post-order push).**

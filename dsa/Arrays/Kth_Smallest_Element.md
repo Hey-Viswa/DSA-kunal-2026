@@ -1,7 +1,7 @@
 # Kth Smallest Element
 > **Source:** Apna Sheet · **Difficulty:** `Easy` · **Topic:** `Arrays` · **ID:** AP125
 > **Companies:** Amazon, Apple, GoldmanSachs, Google, Meta, Microsoft, Oracle, Paypal, Pinterest
-> **LeetCode:** [kth-smallest-element-in-a-bst](https://leetcode.com/problems/kth-smallest-element-in-a-bst/)
+> **LeetCode:** [kth-largest-element-in-an-array](https://leetcode.com/problems/kth-largest-element-in-an-array/)
 > **Status:** ⬜ TODO — solve it yourself
 
 ## 📘 Problem

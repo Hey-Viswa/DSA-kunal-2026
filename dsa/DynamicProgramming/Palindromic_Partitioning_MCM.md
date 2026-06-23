@@ -1,7 +1,7 @@
 # Palindromic Partitioning MCM
 > **Source:** Apna Sheet · **Difficulty:** `Medium` · **Topic:** `DynamicProgramming` · **ID:** AP168
 > **Companies:** Adobe, Amazon, Apple, GoldmanSachs, Tcs, Uber
-> **LeetCode:** [palindrome-partitioning](https://leetcode.com/problems/palindrome-partitioning/)
+> **LeetCode:** [palindrome-partitioning-ii](https://leetcode.com/problems/palindrome-partitioning-ii/)
 > **Status:** ⬜ TODO — solve it yourself
 
 ## 📘 Problem

@@ -15,7 +15,7 @@ Array: [4, 5, 6, 7, 0, 1, 2], target = 0
 | Step | low | high | mid | arr[mid] | sorted half | target in? | action |
 |------|-----|------|-----|----------|-------------|------------|--------|
 | 1 | 0 | 6 | 3 | 7 | left [4..7] sorted | 0 in [4,7]? No | search right |
-| 2 | 4 | 6 | 5 | 1 | right [1..2] sorted | 0 in [1,2]? No | search left |
+| 2 | 4 | 6 | 5 | 1 | left [0..1] sorted | 0 in [0,1)? Yes | search left |
 | 3 | 4 | 4 | 4 | 0 | — | found! | return 4 |
 
 ## 🐌 Brute Force

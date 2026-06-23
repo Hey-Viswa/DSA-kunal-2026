@@ -22,9 +22,9 @@ Edges: `0→1(-1) 0→2(4) 1→2(3) 1→3(2) 1→4(2) 3→2(5) 3→1(1) 4→3(-3
 | Round | What it discovers          | dist[0] | dist[1] | dist[2] | dist[3] | dist[4] |
 |-------|----------------------------|---------|---------|---------|---------|---------|
 | Init  | only the source is known   | 0       | ∞       | ∞       | ∞       | ∞       |
-| 1     | 1-hop paths from source    | 0       | **-1**  | **4**   | **1**   | **1**   |
-| 2     | 2-hop refinements          | 0       | -1      | **2**   | **-2**  | 1       |
-| 3     | settles (no change)        | 0       | -1      | 2       | -2      | 1       |
+| 1     | 1-hop paths from source    | 0       | **-1**  | **4**   | ∞       | ∞       |
+| 2     | 2-hop refinements          | 0       | -1      | **2**   | **1**   | **1**   |
+| 3     | 3-hop refinements          | 0       | -1      | 2       | **-2**  | 1       |
 | 4     | settles (no change)        | 0       | -1      | 2       | -2      | 1       |
 | 5 🕵️  | Detective: no relax → safe  | 0       | -1      | 2       | -2      | 1       |
 

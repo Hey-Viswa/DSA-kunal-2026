@@ -14,15 +14,17 @@ Kahn's algorithm uses in-degree: nodes with in-degree 0 have no dependencies and
 
 **Graph: 0→1, 1→2, 2→0 (cycle), 3→2 (extra node)**
 
-| Step | in-degree array | Queue | Processed count |
-|------|----------------|-------|-----------------|
-| Init | [0, 1, 2, 0] (only node 0 and 3 have in-deg 0) | [0, 3] | 0 |
-| Process 0 | reduce in[1]→0 | [3, 1] | 1 |
-| Process 3 | reduce in[2]→1 | [1] | 2 |
-| Process 1 | reduce in[2]→0 | [2] | 3 |
-| Process 2 | reduce in[0]→? (wait, 0 already processed) | [] | 4 |
+Edges: 0→1 gives in[1]++; 1→2 gives in[2]++; 2→0 gives in[0]++; 3→2 gives in[2]++.  
+In-degrees: in[0]=1, in[1]=1, in[2]=2, in[3]=0. Only node 3 starts in queue.
 
-Hmm, 4 = V=4, so no cycle? Let me recount: Actually for cycle 0→1→2→0, in-degrees: 0 gets in from 2, so in[0]=1, in[1]=1, in[2]=1. Queue initially empty → processed=0 < V=3 → **CYCLE!**
+| Step | in-degree [0,1,2,3] | Queue | Processed count |
+|------|---------------------|-------|-----------------|
+| Init | [1, 1, 2, 0] — only node 3 has in-deg 0 | [3] | 0 |
+| Process 3 | reduce in[2]→1 | [] | 1 |
+| Queue empty → | — | — | 1 |
+| End: processed(1) < V(4) → **cycle detected** | | | |
+
+**Pure cycle (V=3): 0→1, 1→2, 2→0**
 
 | Step | in-degree [0,1,2] | Queue | Processed |
 |------|-------------------|-------|-----------|

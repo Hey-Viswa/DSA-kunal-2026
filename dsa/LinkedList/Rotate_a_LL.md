@@ -31,7 +31,7 @@ Rotate one step at a time: move the last node to front, repeat k times.
 1. Find length `n` and the tail node.
 2. Reduce `k = k % n` (if k=0 after this, return head unchanged).
 3. Connect tail to head — circular list.
-4. Walk `n - k` steps from head to find the new tail.
+4. Walk `n - k - 1` steps from head to find the new tail (position n-k, 1-indexed).
 5. New head = new tail's next. Break circle: new tail's next = null.  
 **Time:** O(n) · **Space:** O(1)
 
@@ -45,12 +45,12 @@ Rotate one step at a time: move the last node to front, repeat k times.
 ## ⚠️ Pitfalls
 - Always reduce k: `k = k % n` before doing anything else — k can be larger than n.
 - If k becomes 0 after modulo, return head immediately.
-- Walk exactly `n - k` steps (not `n - k - 1`) to reach the new tail.
+- Walk exactly `n - k - 1` steps to reach the new tail (position n-k in 1-indexed). Walking n-k steps overshoots to the new head.
 - Off-by-one: confirm "new tail" is the node that should be last, not the one after.
 
 ## ✍️ Your turn
 1. Traverse to find `n` (length) and `tail` node.
 2. Compute `k = k % n`; if 0, return head.
 3. Set `tail.next = head` (circular).
-4. Walk `n - k` steps from head; that node is new tail.
+4. Walk `n - k - 1` steps from head; that node is new tail.
 5. Set `newHead = newTail.next`, then `newTail.next = null`. Dry-run `1→2→3→4→5`, k=2 in your notebook.

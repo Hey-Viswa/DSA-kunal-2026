@@ -29,8 +29,8 @@ A subtree rooted at `node` is a BST if:
 | 8    | -         | -         | ✓      | 1    | 8   | 8   |
 | 5    | (1,✓)     | (8,✓)     | ✓      | 3    | 1   | 8   |
 | 7    | -         | -         | ✓      | 1    | 7   | 7   |
-| 15   | null      | (7,✓)     | ✗ (7<15, right subtree has min=7<15)| 1 | 15 | 15 |
-| 10   | (5,✓)     | (15,✗)    | ✗      | —    | —   | —   |
+| 15   | null      | (7,✓)     | ✗ (7<15, right subtree has min=7<15)| -1 (invalid; globalMax updated to 1 via node 7) | — | — |
+| 10   | (5,✓)     | (15,✗)    | ✗      | -1 (invalid; globalMax stays 3 via node 5's subtree) | —   | —   |
 
 Answer: largest BST subtree at node 5, size = 3.
 

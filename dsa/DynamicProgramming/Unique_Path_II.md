@@ -2,7 +2,7 @@
 
 > **Source:** Core Roadmap · **Difficulty:** `Hard` · **Topic:** `DynamicProgramming` · **ID:** Q082
 > **Companies:** Atlassian
-> **LeetCode:** [path-sum-ii](https://leetcode.com/problems/path-sum-ii/)
+> **LeetCode:** [unique-paths-ii](https://leetcode.com/problems/unique-paths-ii/)
 > **Status:** ⬜ TODO — solve it yourself
 
 ## 📘 Problem

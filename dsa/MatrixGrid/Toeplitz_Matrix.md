@@ -27,7 +27,7 @@ Matrix:
 All match → Toeplitz.
 
 ## 🐌 Brute Force
-For each cell, identify its diagonal and verify all cells on that diagonal are equal. O(m·n) per diagonal × O(m+n) diagonals = O(m·n·(m+n)). Unnecessary.
+For each cell, identify its diagonal and verify all cells on that diagonal are equal. O(min(m,n)) per diagonal × O(m+n) diagonals = O(m·n) total. Unnecessary.
 
 ## ⚡ Optimal
 **Single pass — compare each cell to its top-left neighbor:**

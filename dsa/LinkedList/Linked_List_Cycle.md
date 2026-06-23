@@ -17,8 +17,7 @@ Example list: `1 → 2 → 3 → 4 → 2` (cycle at node 2)
 | 0 | 1 | 1 |
 | 1 | 2 | 3 |
 | 2 | 3 | 2 |
-| 3 | 4 | 4 |
-| 4 | 2 | 2 → Meet! |
+| 3 | 4 | 4 → Meet! |
 
 Fast caught slow inside the cycle → cycle detected.
 

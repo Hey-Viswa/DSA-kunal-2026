@@ -1,7 +1,7 @@
 # Transform to Sum Tree
 > **Source:** Apna Sheet · **Difficulty:** `Medium` · **Topic:** `Trees` · **ID:** AP099
 > **Companies:** Adobe, Amazon, Apple, Meta, Microsoft, Uber, Vmware
-> **LeetCode:** [convert-bst-to-greater-tree](https://leetcode.com/problems/convert-bst-to-greater-tree/)
+> **LeetCode:** [N/A — GFG: transform-given-binary-tree-to-sum-tree](https://www.geeksforgeeks.org/transform-the-given-binary-tree-to-sum-tree/)
 > **Status:** ⬜ TODO — solve it yourself
 
 ## 📘 Problem

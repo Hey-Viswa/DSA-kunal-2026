@@ -13,7 +13,7 @@ In a valid BST, inorder traversal gives a strictly increasing sequence. If exact
 - If adjacent swap: one inversion → first = prev at inversion, second = curr at inversion.
 - If non-adjacent swap: two inversions → first = prev at first inversion, second = curr at second inversion.
 
-Inorder of swapped BST example (nodes 3 and 6 swapped):
+Inorder of swapped BST example (nodes 2 and 6 swapped):
 `1, 6, 3, 4, 5, 2, 7` → inversions at (6,3) and (5,2).
 
 | Position | Values | Inversion? | First | Second |

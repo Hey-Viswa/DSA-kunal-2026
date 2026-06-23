@@ -20,9 +20,8 @@ Given the head of a singly linked list, return the middle node. If the list has 
 | 0    | 1    | 1    |
 | 1    | 2    | 3    |
 | 2    | 3    | 5    |
-| 3    | —    | null |
 
-`fast` is at 5 (next is null) → stop → `slow` = 3 = middle ✓
+After step 2: `fast` = 5 (fast.next = null) → condition `fast.next != null` fails → loop stops → `slow` = 3 = middle ✓
 
 **Even length:** 1 → 2 → 3 → 4
 
@@ -30,9 +29,9 @@ Given the head of a singly linked list, return the middle node. If the list has 
 |------|------|------|
 | 0    | 1    | 1    |
 | 1    | 2    | 3    |
-| 2    | 3    | null (4.next=null, fast.next=null) |
+| 2    | 3    | null (3.next.next = 4.next = null) |
 
-`fast.next == null` → stop → `slow` = 3 (second middle) ✓
+After step 2: `fast` = null → condition `fast != null` fails → loop stops → `slow` = 3 (second middle) ✓
 
 ## 🐌 Brute Force
 

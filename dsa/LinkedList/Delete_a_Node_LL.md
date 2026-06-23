@@ -1,7 +1,7 @@
 # Delete a Node LL
 > **Source:** Core Roadmap · **Difficulty:** `Medium` · **Topic:** `LinkedList` · **ID:** Q034
 > **Companies:** Microsoft
-> **LeetCode:** [delete-node-in-a-bst](https://leetcode.com/problems/delete-node-in-a-bst/)
+> **LeetCode:** [delete-node-in-a-linked-list](https://leetcode.com/problems/delete-node-in-a-linked-list/)
 > **Status:** ⬜ TODO — solve it yourself
 
 ## 📘 Problem

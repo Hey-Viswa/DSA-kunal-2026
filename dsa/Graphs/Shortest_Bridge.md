@@ -19,12 +19,11 @@ Grid:
 0 0 1
 ```
 
-| BFS level | cells | hits island 2? |
-|-----------|-------|----------------|
-| 0 (start) | (0,1) | source island 1 |
-| 1 | (0,0),(0,2),(1,1) | no |
-| 2 | (1,0),(1,2),(2,1) | no |
-| 3 | (2,0),(2,2) | (2,2) is island 2 → **2** |
+| BFS level | cells processed | hits island 2? |
+|-----------|----------------|----------------|
+| 0 (start) | (0,1) — island 1 source | enqueue neighbors (steps=1) |
+| 1 | (0,0),(0,2),(1,1) | no — enqueue (1,0),(1,2),(2,1) (steps=2) |
+| 2 | (1,0),(1,2),(2,1) | yes — (1,2)→(2,2) is island 2 → return **2** |
 
 Answer: **2**
 

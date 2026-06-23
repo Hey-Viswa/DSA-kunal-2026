@@ -1,6 +1,6 @@
 # DSA Tracker — Company-Wise (Beginner → Advanced)
 
-> **305** unique questions across **89** companies · **11** solved · **305** with an explanation card. Files live in **topic folders** (`dsa/<Topic>/<Question_Name>.java`); **company is a tag** — each question is listed below under every company that asks it. Sorted **Easy → Medium → Hard**. Click **viz** for the full card.
+> **305** unique questions across **89** companies · **11** solved · **305** with an explanation card. Files live in **topic folders** (`dsa/<Topic>/<Question_Name>.java`); **company is a tag** — each question appears under every company that asks it. Sorted **Easy → Medium → Hard**. Click **viz** to read the card. New here? See [README.md](README.md).
 
 **Legend:** <span style="color:#1b7f3a;font-weight:600">Easy</span> · <span style="color:#b36b00;font-weight:600">Medium</span> · <span style="color:#b00020;font-weight:600">Hard</span> · ✅ DONE · ⬜ TODO · `viz` = explanation card
 

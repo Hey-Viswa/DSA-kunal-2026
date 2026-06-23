@@ -66,15 +66,21 @@ Open any `viz` card in your IDE (JetBrains: `Ctrl+Shift+A` → **Markdown Previe
 
 ## ✅ Tracking progress
 
-The CSV (`TODO_TRACKER.csv`) is the source of truth. To mark a question solved:
+`TODO_TRACKER.csv` is the source of truth. It has **10 columns**, but you only ever edit **4**:
 
-1. Find its row, set `Status` → `DONE`, fill `LastSolvedOn` (e.g. `23/06/2026`),
-   set `Revision1` → `PENDING`, add a one-line `Notes` mnemonic.
-2. Rebuild the dashboard:
-   ```bash
-   python3 tools/build_tracker.py
-   ```
-   This regenerates `TODO_TRACKER.md` (counts, company sections, viz links) from the CSV.
+| Column | You edit? | What |
+|---|---|---|
+| `Status` | ✅ | `TODO` → `DONE` |
+| `SolvedOn` | ✅ | date you solved it, e.g. `23/06/2026` |
+| `Revised` | ✅ | date you revised it (leave blank until then) |
+| `Notes` | ✅ | a one-line mnemonic / reminder |
+| `Question`, `Topic`, `Difficulty`, `Companies`, `LeetCode`, `File` | ❌ | auto — leave alone |
+
+To mark a question solved: open the CSV, change its `Status` to `DONE`, fill `SolvedOn`, then run:
+```bash
+python3 tools/build_tracker.py
+```
+That regenerates `TODO_TRACKER.md` (counts, company sections, viz links) from the CSV — so the dashboard can never go stale.
 
 ---
 
